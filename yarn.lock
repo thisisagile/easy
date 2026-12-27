@@ -2630,7 +2630,7 @@ __metadata:
     next: "npm:^15.5.29"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    sass: "npm:^1.108.0"
+    sass: "npm:^1.109.0"
   languageName: unknown
   linkType: soft
 
@@ -8942,9 +8942,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:^1.108.0":
-  version: 1.108.0
-  resolution: "sass@npm:1.108.0"
+"sass@npm:^1.109.0":
+  version: 1.109.0
+  resolution: "sass@npm:1.109.0"
   dependencies:
     "@parcel/watcher": "npm:^2.4.1"
     chokidar: "npm:^5.0.0"
@@ -8955,7 +8955,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 10c0/c7282648376a3293b3d66dfd57306b3be3545d9bb80d45a1c7674773d575624c17ae2e18f8233a45748498842c2144cf900e134c71417091279e24775e139a8d
+  checksum: 10c0/0f646137f6c0055633e823c2546dac0c7fc8cf0d5010ad60c814b48b94eb46a983c252c56116bec0c3a76a96a5534e95c93e56e49ab0deeda28eee1660c43dd6
   languageName: node
   linkType: hard
 
