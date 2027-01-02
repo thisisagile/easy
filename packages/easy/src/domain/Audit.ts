@@ -2,7 +2,7 @@ import { Struct } from './Struct';
 import { DateTime } from './DateTime';
 import { required, valid } from '../validation/Contraints';
 import type { Identity } from '../types/Identity';
-import { Json } from '../types/Json';
+import { Json, JsonValue } from '../types/Json';
 import { choose } from '../types/Case';
 import { isIdentity } from '../types/IsA';
 import { ctx } from '../types/Context';
@@ -25,3 +25,5 @@ export class Audit extends Struct {
     );
   }
 }
+
+export const audit = (json?: JsonValue): Audit => new Audit(json as Json);

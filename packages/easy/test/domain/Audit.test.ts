@@ -1,10 +1,12 @@
 import '@thisisagile/easy-test';
-import { Audit, ctx, DateTime } from '../../src';
+import { Audit, audit, ctx, DateTime, ifDefined, Json } from '../../src';
 import { mock } from '@thisisagile/easy-test';
 
 describe('Audit', () => {
   const by = { id: '42', user: 'john.dear@dmark.com' };
   const when = '2021-05-03T10:31:24.000Z';
+
+  afterEach(() => jest.restoreAllMocks());
 
   test('construct', () => {
     const a = new Audit({ by, when });
@@ -47,5 +49,28 @@ describe('Audit', () => {
     expect(a).toBeValid();
     expect(a.by).toEqual(by);
     expect(a.when).toBeInstanceOf(DateTime);
+  });
+
+  test('audit from a json property', () => {
+    const j: Json = { created: { by, when } };
+    const a = audit(j.created);
+    expect(a).toBeInstanceOf(Audit);
+    expect(a.by).toEqual(by);
+    expect(a.when.toString()).toBe(when);
+  });
+
+  test('audit from empty is now', () => {
+    mock.property(DateTime, 'now', new DateTime(when));
+
+    const a = audit();
+    expect(a).toBeValid();
+    expect(a.by).toEqual({ id: 0, user: 'easy' });
+    expect(a.when.toString()).toBe(when);
+  });
+
+  test('audit in ifDefined', () => {
+    const j: Json = { archived: { by, when } };
+    expect(ifDefined(j.archived, audit)).toBeInstanceOf(Audit);
+    expect(ifDefined(j.rolledBack, audit)).toBeUndefined();
   });
 });
